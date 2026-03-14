@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Print Bill</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body onload="loadBill()">
+
+<div class="bill">
+
+<h2>PharmaLens Medical Store</h2>
+
+<p id="billDate"></p>
+
+<table id="printTable">
+
+<tr>
+<th>Medicine</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+
+</table>
+
+<h3>Total: ₹ <span id="printTotal"></span></h3>
+
+<div id="qrcode"></div>
+
+<button onclick="window.print()">Print Bill</button>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+
+function loadBill(){
+
+let bill = JSON.parse(localStorage.getItem("bill"));
+
+let table = document.getElementById("printTable");
+
+let total = 0;
+
+bill.forEach(item => {
+
+let row = `<tr>
+<td>${item.name}</td>
+<td>${item.qty}</td>
+<td>${item.total}</td>
+</tr>`;
+
+table.innerHTML += row;
+
+total += item.total;
+
+});
+
+document.getElementById("printTotal").innerText = total;
+
+document.getElementById("billDate").innerText = "Date: " + new Date().toLocaleString();
+
+new QRCode(document.getElementById("qrcode"), {
+text: "Total:"+total,
+width: 120,
+height: 120
+});
+
+}
+
+</script>
+
+</body>
+</html>
